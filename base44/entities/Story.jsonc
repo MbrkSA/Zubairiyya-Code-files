@@ -1,0 +1,71 @@
+{
+  "name": "Story",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Story title"
+    },
+    "content": {
+      "type": "string",
+      "description": "Story content (text, can include markdown)"
+    },
+    "story_type": {
+      "type": "string",
+      "enum": [
+        "biography",
+        "memory",
+        "oral_history",
+        "achievement",
+        "wisdom",
+        "other"
+      ],
+      "description": "Type of story"
+    },
+    "related_member_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Family members featured in this story"
+    },
+    "author_member_id": {
+      "type": "string",
+      "description": "Family member who authored this story"
+    },
+    "media_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Photos, videos, or audio recordings"
+    },
+    "date_of_story": {
+      "type": "string",
+      "format": "date",
+      "description": "When the events in the story took place"
+    },
+    "generation": {
+      "type": "integer",
+      "description": "Generation this story relates to"
+    },
+    "is_featured": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this is a featured story"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags for categorization"
+    }
+  },
+  "required": [
+    "title",
+    "content",
+    "story_type",
+    "author_member_id"
+  ]
+}

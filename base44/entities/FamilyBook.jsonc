@@ -1,0 +1,54 @@
+{
+  "name": "FamilyBook",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Book title"
+    },
+    "introduction": {
+      "type": "string",
+      "description": "Introduction text"
+    },
+    "cover_image": {
+      "type": "string",
+      "description": "Cover image URL"
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "intro",
+              "founder",
+              "member_profile",
+              "lineage"
+            ]
+          },
+          "member_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "object"
+          }
+        }
+      },
+      "description": "Array of book pages"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ],
+      "default": "draft",
+      "description": "Book status"
+    }
+  },
+  "required": [
+    "title"
+  ]
+}

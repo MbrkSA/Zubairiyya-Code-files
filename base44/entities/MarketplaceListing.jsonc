@@ -1,0 +1,86 @@
+{
+  "name": "MarketplaceListing",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Product or service title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "food",
+        "fashion",
+        "education",
+        "technology",
+        "health",
+        "services",
+        "crafts",
+        "real_estate",
+        "other"
+      ],
+      "description": "Business category"
+    },
+    "price": {
+      "type": "string",
+      "description": "Price or price range"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Array of image URLs"
+    },
+    "contact_phone": {
+      "type": "string",
+      "description": "Contact phone number"
+    },
+    "contact_email": {
+      "type": "string",
+      "description": "Contact email"
+    },
+    "location": {
+      "type": "string",
+      "description": "Business location"
+    },
+    "family_member_id": {
+      "type": "string",
+      "description": "Reference to the family member who owns this listing"
+    },
+    "has_family_discount": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether a family discount is offered"
+    },
+    "discount_details": {
+      "type": "string",
+      "description": "Details about the family discount"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "pending"
+      ],
+      "default": "active",
+      "description": "Listing status"
+    },
+    "views_count": {
+      "type": "integer",
+      "default": 0,
+      "description": "Number of views"
+    }
+  },
+  "required": [
+    "title",
+    "description",
+    "category",
+    "family_member_id"
+  ]
+}

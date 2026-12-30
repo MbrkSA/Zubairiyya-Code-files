@@ -1,0 +1,51 @@
+{
+  "name": "Conversation",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Conversation title (for group chats)"
+    },
+    "conversation_type": {
+      "type": "string",
+      "enum": [
+        "direct",
+        "group"
+      ],
+      "default": "direct",
+      "description": "Type of conversation"
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Array of user IDs in this conversation"
+    },
+    "participant_names": {
+      "type": "object",
+      "description": "Map of user IDs to names for display"
+    },
+    "last_message": {
+      "type": "string",
+      "description": "Last message content"
+    },
+    "last_message_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of last message"
+    },
+    "last_message_sender": {
+      "type": "string",
+      "description": "Name of last message sender"
+    },
+    "unread_count": {
+      "type": "object",
+      "description": "Map of user IDs to their unread message counts"
+    }
+  },
+  "required": [
+    "participants",
+    "conversation_type"
+  ]
+}

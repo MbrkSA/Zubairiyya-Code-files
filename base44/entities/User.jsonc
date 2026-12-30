@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "family_member_id": {
+      "type": "string",
+      "description": "Reference to associated FamilyMember profile"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Phone number"
+    },
+    "is_verified": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the user has been verified by admin"
+    },
+    "notification_preferences": {
+      "type": "object",
+      "properties": {
+        "events": {
+          "type": "boolean",
+          "default": true
+        },
+        "stories": {
+          "type": "boolean",
+          "default": true
+        },
+        "marketplace": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  },
+  "name": "User",
+  "required": [
+    "family_member_id",
+    "phone",
+    "notification_preferences"
+  ]
+}

@@ -1,0 +1,175 @@
+Zubairiyya Family App
+
+I have a very basic sample that was done than doesnt have everything I want but has some good features but need major enhancement
+
+NAVIGATION
+login 
+getting phone number / email to login?send invite 
+password?send otp to enter then set password?
+Now we need to reconsider login for Organizers or should we link to the account that create and can add people to help manage stores, communities, event, stories etc together (add contributor)
+[Need to fleshout easiest and best way to invite users]
+
+ADMIN SIDE FOR APPROVALS AND CHANGES
+Where Admin 
+Adds new Members 
+Make changes
+Approve Stories
+Approve events
+Approve Post/Profile Bio/Comments
+Requests 
+Reports
+Admin verification for new family accounts
+
+Role-based access control:
+Admin: Full management and data verification - Different level of admins (Approvers)
+Member: Standard family access
+Contributor: Can submit updates or stories (Base on Role Store owner, Reporter etc)
+Lower Admin / High Contributor?: Manages sections eg Market square/ Events / Family etc
+[Define Role Designation]
+
+PROFILE
+can add others as favorite(friends) they can chat with you
+cant post like insta 
+add Bio with picture(something like the event adding interface)
+can add links eg Insta, WhatsApp, LinkdIn, email etc
+linked to family tree/book
+Cant change details but can have username/nickname. Use Request to request changes
+Names- FirstName (Middle/othername) Surname Last Name
+Salihi (Mubarak) Shehu Ahmad @MbrkSA
+Ahmad (Sayyid) Kamal @Sayyid
+Abubakar (Siddique) Galadanci @Siddique
+
+[Need to think of how to go about privacy]
+
+Home
+showing latest events and new/promoted stories or listings
+alerts
+
+Family Tree
+Search for user (choose to group by Line for multiple result/ show Unique user but show both group hes in)
+Filter generation (A way to follow the tree and other suggestions)
+Add Spouse as Hover or when focus/change spouse if different mother/ anonymous spouse
+Possibly show Spouse(non related) since there can be related spouse [so add another relationship Relative and Type for spouse?eg Baddiya Relative: id.Nafisa Type: Mothers Aunt]
+[Functions of Members then remove]
+[Check relationships, show Gen Level(some have multiple)]
+
+Family book
+Make it look book like (Can change reading view)
+Can search in book
+Link to profile from Book or to take to tree
+Admin/Contributor side
+Download pdf from site or request and send to email?
+[Only Family book for now, consider adding other Books as we go]
+
+Market Square
+need to apply to register a store be able to add a shop to put listing (Jiji like interface - shop side to manage listing)
+when going to chat from a listng come with the listing (like temu / aliexpress)
+SHOP - set the shop type, request promotion, reviews, some configurations etc.....
+Categorise by type and filter by service, product or search by store(enter a store to see their listings)
+Possible Negotiate price (see jiji)
+Auction items
+[Payment method Paystack since we are not liable if private transaction]
+
+Stories
+Like existing story categories
+No comment but can like and FAvorite
+Show metrics like view obviously Writer and contributions and time
+References to people story is related to or inside the story 
+[Post - eg Story book authors should they be able to post the story or like an event post the details of the book, links etc; check watpad]
+
+Events
+Events include Marriage, birth, death, reunion, Youth camp etc
+You select category when creating it - a clean and simple interface like wordpress / Wix
+with comments and RSV so the creator can edit/archive event 
+Comments notification in site alerts  
+Can RSV in phone calendar, auto rsv in app calendar
+Add more like pics from event, polls, votes, other attachments etc
+Link to event community
+see who posted it
+[Daily like news/gist, quiz, crossword, other games etc]
+ 
+Messages
+chatting, groups and status like insta/whatsapp and locator like snapchat (look at lagos life as an example something like if you are in a section you can see people also there to add them)
+Can send message request but receiver has to accept 
+can block/report and all that
+GROUPS/COMMUNITIES(for regular posts, polls, votes, attachments or for events)
+[SPACES for temporary gist or talk check more on it]
+
+Calendar 
+Mostly Personal things like reminders add events
+Bday of added friends
+RSV of events include even link and other links like zoom and password
+
+Alerts
+all alerts are notifications can be configure in settings
+can  configure to allow all messages without request(best for business users)
+Categorise alerts 
+alerts take you to the location
+
+Communities
+recognized groups like Zubairiyya Foundation, Youth Camp, Zubairiyya Lagos
+About which shows people to know(similar to dprp details on units)
+Can Post Events[or some normal posts] like Shops can search Events from communities
+Can set alert for communities some are set default
+Groups for group chat while communities for Recognized Organizers
+[Should we force events must be under a community so we have Anouncements(General), Ceremonies(Weddings, Naming), Events(Communities Activities), Posts(User), Others(prayer, accident, death)]
+
+Suggestion/Request 
+can request adding new or make changes or chat with someone
+report posts, comments etc
+
+SETTINGS
+[some I can think of]
+Notification Setting
+set message preferance Request or Open
+change password
+Other settings
+Read receipts 
+Keep deleted-for-me messages to bring back
+On: Show deleted for me lists them in the chat, each with Bring back
+Show my birthday to friends
+Show when I'm online
+Security
+Never share your password or PIN.
+Change password
+You'll need your current one
+Lock the game
+Off · a PIN (and Face ID or your fingerprint in the app) before anyone opens your game
+Two-step login
+A code as well as your password, so a stolen password isn't enough
+Turn on
+Log out of all devices
+Every phone and browser, this one too.
+Log out
+Recent changes
+Logged in from a new phone or browser · Wed 30 Dec, 12:49 PM · Windows · Chrome · New York City, New York, US
+Don't recognise one? Use “Someone stole my account” below.
+Someone stole my account
+Only if someone else got in. Not needed for two-step login or a PIN. You'll be logged out everywhere and can't play until you reopen it.
+Lock it
+Help
+Help & guide
+Replay the walkthrough
+Suggestion box
+Support
+The app
+if you'd like: sign in with the same account. The web keeps working as it is.
+
+box or list viewing/layout in pages like market, event, dtories
+dont put focus on related and spouse
+set limit dont make things too bulky like events and the rest
+[add games like lagos life if possible in much later version]
+
+I AM SEING A LOT OF GOOD INTERFACE AND IDEAS FOR LAGOS LIFE https://vatarverse.com/
+
+User Adding Interface[Most seem similar just small changes]
+Bio
+Stories
+Event
+Store
+Listing
+Request (Changes/Addition)
+Admin Changes
+Admin add member
+Family Book
+others I forgot

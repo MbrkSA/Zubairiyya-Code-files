@@ -1,0 +1,179 @@
+{
+  "name": "FamilyMember",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "description": "Full name of the family member"
+    },
+    "preferred_name": {
+      "type": "string",
+      "description": "Preferred or common name"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female"
+      ],
+      "description": "Gender"
+    },
+    "birth_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of birth"
+    },
+    "death_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of death (if applicable)"
+    },
+    "is_living": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the person is currently living"
+    },
+    "is_blood_relative": {
+      "type": "boolean",
+      "default": true,
+      "description": "True if descended from Zubair, false if married into family"
+    },
+    "married_into_family": {
+      "type": "boolean",
+      "default": false,
+      "description": "True if this person married into the Zubairiyya family"
+    },
+    "maiden_name": {
+      "type": "string",
+      "description": "Maiden/family name before marriage (for spouses who married in)"
+    },
+    "profile_photo": {
+      "type": "string",
+      "description": "URL to profile photo"
+    },
+    "bio": {
+      "type": "string",
+      "description": "Biography and life story"
+    },
+    "achievements": {
+      "type": "string",
+      "description": "Notable achievements and contributions"
+    },
+    "education": {
+      "type": "string",
+      "description": "Educational background and degrees"
+    },
+    "life_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Timeline of significant life events"
+    },
+    "media_gallery": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "photo",
+              "video"
+            ]
+          },
+          "caption": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Photos and videos gallery"
+    },
+    "occupation": {
+      "type": "string",
+      "description": "Current or primary occupation"
+    },
+    "location": {
+      "type": "string",
+      "description": "Current city/country of residence"
+    },
+    "branch_name": {
+      "type": "string",
+      "description": "Family branch or lineage name"
+    },
+    "generation": {
+      "type": "integer",
+      "description": "Generation number, 1 being the founder"
+    },
+    "father_id": {
+      "type": "string",
+      "description": "Reference to father's FamilyMember ID"
+    },
+    "mother_id": {
+      "type": "string",
+      "description": "Reference to mother's FamilyMember ID"
+    },
+    "spouse_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Array of spouse FamilyMember IDs"
+    },
+    "children_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Array of children FamilyMember IDs"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Contact phone number"
+    },
+    "email": {
+      "type": "string",
+      "description": "Contact email - used as login username"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Reference to User entity if member has an account"
+    },
+    "invite_status": {
+      "type": "string",
+      "enum": [
+        "not_invited",
+        "invited",
+        "registered"
+      ],
+      "default": "not_invited",
+      "description": "Status of account invitation"
+    },
+    "invited_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the invitation was sent"
+    }
+  },
+  "required": [
+    "full_name",
+    "gender"
+  ]
+}
