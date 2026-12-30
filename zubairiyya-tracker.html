@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zubairiyya Development Tracker</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f3f6fa;
+    --surface: #ffffff;
+    --text: #192b3b;
+    --muted: #5a6d7c;
+    --border: #cbd5e1;
+    --primary: #122e4b;
+    --accent: #168c6c;
+    --approval: #edf8f3;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101b2b;
+      --surface: #18283b;
+      --text: #eaf1f8;
+      --muted: #b6c5d4;
+      --border: #40556a;
+      --approval: #1b4038;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 24px 14px;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px system-ui, sans-serif;
+  }
+
+  .app {
+    max-width: 900px;
+    margin: auto;
+  }
+
+  .hero {
+    background: var(--primary);
+    color: white;
+    padding: 24px;
+    border-radius: 16px;
+  }
+
+  h1 {
+    font-size: 23px;
+    margin: 0 0 8px;
+  }
+
+  .subtitle {
+    color: #d2e2ef;
+    line-height: 1.5;
+  }
+
+  .progress-bar {
+    height: 12px;
+    background: #d9e3ec;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0 10px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0;
+    background: #20b486;
+    transition: width 0.25s;
+  }
+
+  .stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  details {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 14px 0;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  summary {
+    padding: 17px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .phase-count {
+    float: right;
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 13px;
+  }
+
+  .phase-body {
+    padding: 0 16px 16px;
+  }
+
+  label {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 11px 3px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    line-height: 1.5;
+  }
+
+  input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .approval-box {
+    background: var(--approval);
+    padding: 13px;
+    border-radius: 9px;
+    margin-top: 13px;
+  }
+
+  .approval-box label {
+    border: 0;
+    padding: 0;
+    font-weight: 700;
+  }
+
+  .approval-box small {
+    display: block;
+    margin: 8px 0 0 31px;
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+  }
+
+  button {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    padding: 12px 15px;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  button:hover {
+    border-color: var(--accent);
+  }
+
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible {
+    outline: 3px solid #4b9df0;
+    outline-offset: 2px;
+  }
+
+  .message {
+    min-height: 24px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 12px 9px; }
+    .hero { padding: 19px; }
+    h1 { font-size: 20px; }
+    summary { font-size: 14px; }
+    .actions button { flex: 1; }
+  }
+</style>
+</head>
+
+<body>
+<main class="app">
+  <header class="hero">
+    <h1>Zubairiyya Development Tracker</h1>
+    <div class="subtitle">
+      10 Development Phases · One Step at a Time · Approval Before Proceeding
+    </div>
+
+    <div class="progress-bar"
+         id="progressBar"
+         role="progressbar"
+         aria-label="Overall project completion"
+         aria-valuemin="0"
+         aria-valuemax="100"
+         aria-valuenow="0">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="stats">
+      <span id="taskCount">0 tasks completed</span>
+      <strong id="percentage">0%</strong>
+    </div>
+  </header>
+
+  <section id="phases"></section>
+
+  <div class="actions">
+    <button type="button" id="exportBtn">Export Progress</button>
+    <button type="button" id="importBtn">Import Progress</button>
+    <button type="button" id="resetBtn">Reset Checklist</button>
+  </div>
+
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+
+  <div class="message" id="message" aria-live="polite"></div>
+
+  <p class="note">
+    Your progress is saved automatically in this browser using localStorage.
+    Export a JSON backup regularly. Browser storage is specific to this
+    browser and device, so use Export/Import when switching devices.
+    Completing a phase here does not automatically authorize an AI assistant
+    to proceed.
+  </p>
+</main>
+
+<script>
+const STORAGE_KEY = "zubairiyya-development-tracker-v1";
+
+const phases = [
+  {
+    title: "Requirements Gathering & Analysis",
+    tasks: [
+      "Confirm complete product vision and target users",
+      "Classify initial, later-release and far-future features",
+      "Define user journeys and business rules",
+      "Define privacy and consent requirements",
+      "Define invitations, delegation and approval workflows",
+      "Resolve conflicting requirements",
+      "Document functional and non-functional requirements",
+      "Approve Product Requirements Document"
+    ]
+  },
+  {
+    title: "System Architecture",
+    tasks: [
+      "Compare architecture approaches",
+      "Define central genealogy source of truth",
+      "Design authentication and scoped permissions",
+      "Plan media storage, search, messaging and notifications",
+      "Plan scalability, security, backups and data integrity",
+      "Review architecture diagrams",
+      "Approve architecture blueprint"
+    ]
+  },
+  {
+    title: "UI/UX Research & Design",
+    tasks: [
+      "Research reference applications and websites",
+      "Define information architecture and navigation",
+      "Compare at least two visual design directions",
+      "Design mobile-first layouts",
+      "Design responsive tablet and desktop layouts",
+      "Design family directory, tree and book experiences",
+      "Design events, marketplace, messaging and planner concepts",
+      "Define accessibility and design system",
+      "Approve wireframes and prototypes"
+    ]
+  },
+  {
+    title: "Technology Stack Selection",
+    tasks: [
+      "Compare frontend frameworks",
+      "Compare backend frameworks",
+      "Evaluate database options",
+      "Evaluate authentication, storage and real-time services",
+      "Evaluate book editor, PDF and PWA approaches",
+      "Assess costs, security and maintainability",
+      "Confirm compatibility with GitHub Codespaces",
+      "Approve final technology stack"
+    ]
+  },
+  {
+    title: "Database & API Design",
+    tasks: [
+      "Define persons and relationships data models",
+      "Model user accounts and family identity verification",
+      "Model roles, invitations, approvals and audit logs",
+      "Model books, stories, events, communities and stores",
+      "Model notes, reminders, calendar and messaging",
+      "Define database constraints, indexes and privacy boundaries",
+      "Document API endpoints and error handling",
+      "Plan migrations, imports and test data",
+      "Approve database schema and API contracts"
+    ]
+  },
+  {
+    title: "GitHub Codespaces & AI Setup",
+    tasks: [
+      "Create a new private GitHub repository",
+      "Configure .gitignore and Git workflow",
+      "Configure GitHub Codespaces development container",
+      "Configure environment variables and secrets",
+      "Install and verify OmniRoute",
+      "Configure AI model providers and gateway access",
+      "Install Codex CLI",
+      "Connect Codex CLI to OmniRoute",
+      "Evaluate Ponytail, Graphify and Agent Skills",
+      "Scaffold approved project structure",
+      "Verify development environment"
+    ]
+  },
+  {
+    title: "Backend Development",
+    tasks: [
+      "Implement database migrations",
+      "Implement authentication and account verification",
+      "Implement roles, invitations and delegation",
+      "Implement member management APIs",
+      "Implement genealogy relationships and traversal",
+      "Implement family tree retrieval and search",
+      "Implement book persistence",
+      "Implement approved additional backend modules",
+      "Test backend milestones"
+    ]
+  },
+  {
+    title: "Frontend Development",
+    tasks: [
+      "Build responsive design system and navigation",
+      "Build onboarding, login and profiles",
+      "Build member directory",
+      "Build visual and list-based family tree",
+      "Build digital book reader and editor",
+      "Build events and communities",
+      "Build marketplace and stores",
+      "Build messaging and notifications",
+      "Build notes, calendar and reminders",
+      "Verify mobile, tablet and desktop responsiveness"
+    ]
+  },
+  {
+    title: "Testing & Quality Assurance",
+    tasks: [
+      "Run unit tests",
+      "Run integration tests",
+      "Run end-to-end browser tests",
+      "Test mobile, tablet and desktop layouts",
+      "Test keyboard, touch, zoom and accessibility",
+      "Test genealogy integrity and edge cases",
+      "Test invitations, permissions and privacy",
+      "Test performance and security",
+      "Resolve release-blocking issues",
+      "Approve release readiness"
+    ]
+  },
+  {
+    title: "Deployment & Release",
+    tasks: [
+      "Select production hosting",
+      "Configure production secrets and HTTPS",
+      "Plan backups and monitoring",
+      "Prepare database migrations and release procedures",
+      "Complete final acceptance testing",
+      "Approve production deployment",
+      "Deploy the application",
+      "Verify production health and rollback plan",
+      "Document operations and future roadmap"
+    ]
+  }
+];
+
+const phaseContainer = document.getElementById("phases");
+const message = document.getElementById("message");
+
+let state = {
+  version: 1,
+  tasks: phases.map(p => p.tasks.map(() => false)),
+  approvals: phases.map(() => false)
+};
+
+function validateState(data) {
+  return (
+    data &&
+    data.version === 1 &&
+    Array.isArray(data.tasks) &&
+    data.tasks.length === phases.length &&
+    Array.isArray(data.approvals) &&
+    data.approvals.length === phases.length &&
+    data.tasks.every((tasks, i) =>
+      Array.isArray(tasks) &&
+      tasks.length === phases[i].tasks.length &&
+      tasks.every(value => typeof value === "boolean")
+    ) &&
+    data.approvals.every(value => typeof value === "boolean")
+  );
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (error) {
+    message.textContent =
+      "Automatic saving is unavailable. Please export your progress.";
+  }
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+
+    const parsed = JSON.parse(saved);
+
+    if (validateState(parsed)) {
+      state = parsed;
+    }
+  } catch (error) {
+    message.textContent = "Could not restore saved progress.";
+  }
+}
+
+function render() {
+  phaseContainer.innerHTML = "";
+
+  phases.forEach((phase, phaseIndex) => {
+    const details = document.createElement("details");
+
+    if (phaseIndex === 0) {
+      details.open = true;
+    }
+
+    const summary = document.createElement("summary");
+    summary.textContent =
+      `Phase ${phaseIndex + 1}: ${phase.title}`;
+
+    const count = document.createElement("span");
+    count.className = "phase-count";
+
+    const completed = state.tasks[phaseIndex].filter(Boolean).length;
+
+    count.textContent = `${completed}/${phase.tasks.length}`;
+    summary.appendChild(count);
+
+    details.appendChild(summary);
+
+    const body = document.createElement("div");
+    body.className = "phase-body";
+
+    phase.tasks.forEach((task, taskIndex) => {
+      const label = document.createElement("label");
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = state.tasks[phaseIndex][taskIndex];
+
+      checkbox.addEventListener("change", () => {
+        state.tasks[phaseIndex][taskIndex] = checkbox.checked;
+
+        if (!checkbox.checked) {
+          state.approvals[phaseIndex] = false;
+        }
+
+        saveState();
+        updateProgress();
+        updatePhaseCount(phaseIndex);
+        updateApproval(phaseIndex);
+      });
+
+      const text = document.createElement("span");
+      text.textContent = task;
+
+      label.append(checkbox, text);
+      body.appendChild(label);
+    });
+
+    const approvalBox = document.createElement("div");
+    approvalBox.className = "approval-box";
+
+    const approvalLabel = document.createElement("label");
+
+    const approvalCheckbox = document.createElement("input");
+    approvalCheckbox.type = "checkbox";
+    approvalCheckbox.id = `approval-${phaseIndex}`;
+    approvalCheckbox.checked = state.approvals[phaseIndex];
+
+    approvalCheckbox.disabled =
+      !state.tasks[phaseIndex].every(Boolean);
+
+    approvalCheckbox.addEventListener("change", () => {
+      state.approvals[phaseIndex] = approvalCheckbox.checked;
+      saveState();
+    });
+
+    const approvalText = document.createElement("span");
+    approvalText.textContent =
+      `Phase ${phaseIndex + 1} explicitly approved`;
+
+    approvalLabel.append(approvalCheckbox, approvalText);
+
+    const help = document.createElement("small");
+    help.textContent =
+      "Mark only after reviewing and accepting all phase deliverables.";
+
+    approvalBox.append(approvalLabel, help);
+    body.appendChild(approvalBox);
+
+    details.appendChild(body);
+    phaseContainer.appendChild(details);
+  });
+
+  updateProgress();
+}
+
+function updatePhaseCount(phaseIndex) {
+  const details = phaseContainer.children[phaseIndex];
+  const count = details.querySelector(".phase-count");
+
+  const completed = state.tasks[phaseIndex].filter(Boolean).length;
+  count.textContent =
+    `${completed}/${phases[phaseIndex].tasks.length}`;
+}
+
+function updateApproval(phaseIndex) {
+  const checkbox =
+    document.getElementById(`approval-${phaseIndex}`);
+
+  checkbox.disabled =
+    !state.tasks[phaseIndex].every(Boolean);
+
+  checkbox.checked = state.approvals[phaseIndex];
+}
+
+function updateProgress() {
+  const total = phases.reduce(
+    (sum, phase) => sum + phase.tasks.length, 0
+  );
+
+  const completed = state.tasks.reduce(
+    (sum, tasks) => sum + tasks.filter(Boolean).length, 0
+  );
+
+  const percentage = Math.round((completed / total) * 100);
+
+  document.getElementById("progressFill").style.width =
+    `${percentage}%`;
+
+  document.getElementById("progressBar")
+    .setAttribute("aria-valuenow", percentage);
+
+  document.getElementById("taskCount").textContent =
+    `${completed} of ${total} tasks completed`;
+
+  document.getElementById("percentage").textContent =
+    `${percentage}%`;
+}
+
+document.getElementById("exportBtn")
+  .addEventListener("click", () => {
+    const data = JSON.stringify(state, null, 2);
+
+    const blob = new Blob([data], {
+      type: "application/json"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "zubairiyya-progress.json";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    message.textContent = "Progress backup exported.";
+  });
+
+document.getElementById("importBtn")
+  .addEventListener("click", () => {
+    document.getElementById("importFile").click();
+  });
+
+document.getElementById("importFile")
+  .addEventListener("change", async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    try {
+      if (file.size > 100000) {
+        throw new Error("Backup file is too large.");
+      }
+
+      const data = JSON.parse(await file.text());
+
+      if (!validateState(data)) {
+        throw new Error("Invalid or incompatible backup file.");
+      }
+
+      if (!confirm("Replace current progress with this backup?")) {
+        return;
+      }
+
+      state = data;
+      saveState();
+      render();
+
+      message.textContent = "Progress imported successfully.";
+    } catch (error) {
+      message.textContent = error.message;
+    }
+
+    event.target.value = "";
+  });
+
+document.getElementById("resetBtn")
+  .addEventListener("click", () => {
+    if (!confirm("Reset all project progress?")) return;
+
+    state = {
+      version: 1,
+      tasks: phases.map(p => p.tasks.map(() => false)),
+      approvals: phases.map(() => false)
+    };
+
+    saveState();
+    render();
+
+    message.textContent = "Checklist reset.";
+  });
+
+loadState();
+render();
+</script>
+</body>
+</html>
